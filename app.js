@@ -1,22 +1,17 @@
 const express = require("express");
-const bodyParser = require('body-parser');
+const adminRoutes = require("./routes/admin");
+const shopRoutes = require("./routes/shop");
+const bodyParser = require("body-parser");
 
 const app = express();
-app.use(bodyParser.urlencoded({extended: false})); // extended: false is for it to be able to parse non-default features
 
-app.use("/add-product", (req, res, next) => {
-  res.send(
-    "<form action='/product' method='POST'><input type='text' name='title'><button type='submit'>Submit</button></form>",
-  );
-});
+app.use(bodyParser.urlencoded({ extended: false })); // extended: false is for it to be able to parse non-default features
 
-app.use("/product", (req, res, next) => {
-  console.log(req.body);
-  res.redirect("/");
-});
+app.use('/admin',adminRoutes);
+app.use(shopRoutes);
 
-app.use("/", (req, res, next) => {
-  res.send("<h1>Hello from Express!</h1>");
+app.use((req, res, next) => {
+  res.status(404).send("<h1>404: Page not found!</h1>");
 });
 
 app.listen(3000);
